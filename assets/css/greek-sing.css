@@ -1,0 +1,78 @@
+#mwcmu .sing {
+  --serif: "Instrument Serif", Georgia, serif;
+  padding: 4cqw 5% 6cqw;
+}
+#mwcmu .sing .tag { text-align: center }
+#mwcmu .sing h1 {
+  text-align: center;
+  font-size: 9.3cqw;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  margin: 1.2cqw 0 3.4cqw;
+}
+#mwcmu .sing img {
+  height: auto;
+  aspect-ratio: 3.5;
+  object-position: 50% 46%;
+  margin-bottom: 3cqw;
+}
+#mwcmu .sing article {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 16% minmax(0, 1fr) auto;
+  gap: 2cqw;
+  padding: 1.8cqw 1cqw;
+  border-bottom: 1px solid #35164d35;
+}
+#mwcmu .sing time { font: italic clamp(19px, 2.5cqw, 30px)/1.12 var(--serif); color: var(--r) }
+#mwcmu .sing h2 {
+  font: 400 clamp(24px, 3.5cqw, 42px)/1.12 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#mwcmu .sing small { font: 400 clamp(12px, 1.4cqw, 16px)/1.4 "DM Sans", Arial, sans-serif; margin-top: 4px }
+#mwcmu .sing .videos { display: flex; align-items: center; gap: 1.6cqw }
+#mwcmu .sing a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--r);
+  white-space: nowrap;
+  font: 600 clamp(13px, 1.5cqw, 16px) "DM Sans", Arial, sans-serif;
+}
+#mwcmu .sing a::before {
+  content: "";
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+#mwcmu .sing a:hover { text-decoration: underline; text-underline-offset: 4px }
+#mwcmu .sing a:focus-visible { outline: 3px solid var(--r); outline-offset: 3px }
+#mwcmu .sing article:first-child {
+  background: var(--p);
+  color: var(--i);
+  padding: 2.8cqw 3cqw;
+  border: 0;
+}
+#mwcmu .sing article:first-child time { color: var(--g) }
+#mwcmu .sing article:first-child a {
+  background: var(--g);
+  color: var(--p);
+  padding: 1em 1.5em;
+  border-radius: 60px;
+  outline-color: var(--g);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .sing { animation: letter-rise .55s both }
+}
+@container (max-width: 620px) {
+  #mwcmu .sing { padding: 26px 5% 34px }
+  #mwcmu .sing h1 { font-size: 12cqw; margin: 9px 0 20px }
+  #mwcmu .sing img { aspect-ratio: 2.3; margin-bottom: 16px }
+  #mwcmu .sing article { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 15px 2px }
+  #mwcmu .sing article:first-child { padding: 16px 12px }
+  #mwcmu .sing time { grid-column: 1 / -1; font-size: 17px }
+  #mwcmu .sing article:first-child a { padding: 0 12px }
+  #mwcmu .sing .videos { flex-direction: column; gap: 0 }
+}

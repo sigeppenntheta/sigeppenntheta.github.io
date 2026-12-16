@@ -1,0 +1,95 @@
+#mwcmu .buggy { --serif: "Instrument Serif", Georgia, serif }
+#mwcmu .buggy .intro {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 1fr;
+  align-items: end;
+  gap: 4cqw;
+  padding: 4.8cqw 5% 4cqw;
+}
+#mwcmu .buggy h1, #mwcmu .buggy h2 {
+  font: 400 9.1cqw/1 var(--serif);
+  letter-spacing: -.045em;
+  margin: 1.3cqw 0 0;
+}
+#mwcmu .buggy h1 { white-space: nowrap }
+#mwcmu .buggy h2 { font-size: 5.6cqw }
+#mwcmu .buggy p { font: 400 clamp(14px, 1.65cqw, 18px)/1.53 "DM Sans", Arial, sans-serif }
+
+#mwcmu .buggy .film {
+  position: relative;
+  display: flex;
+  align-items: end;
+  margin: 0 5%;
+  padding: 3cqw;
+  aspect-ratio: 2.25;
+  overflow: hidden;
+  background: var(--p);
+  color: var(--i);
+}
+#mwcmu .film img { position: absolute; inset: 0; object-position: 50% 65% }
+#mwcmu .film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 42%, #150723df);
+}
+#mwcmu .filmline { z-index: 1; display: flex; align-items: center; gap: 1.6cqw; width: 100% }
+#mwcmu .filmline .play {
+  flex: none;
+  width: clamp(45px, 6cqw, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--g);
+  display: grid;
+  place-items: center;
+}
+#mwcmu .filmline .play::before {
+  content: "";
+  border-left: clamp(12px, 1.6cqw, 19px) solid var(--p);
+  border-block: clamp(8px, 1cqw, 12px) solid transparent;
+  margin-left: 6%;
+}
+#mwcmu .filmline strong { font: 400 clamp(24px, 3.8cqw, 42px)/1 var(--serif); letter-spacing: -.02em }
+#mwcmu .filmline .time { margin-left: auto; font-size: clamp(12px, 1.5cqw, 16px) }
+#mwcmu .film:hover .play { background: var(--i) }
+#mwcmu .buggy a:focus-visible { outline: 3px solid var(--r); outline-offset: 3px }
+
+#mwcmu .buggy .finish, #mwcmu .buggy .record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#mwcmu .buggy .finish { padding: 5cqw 5% 6cqw; gap: 4cqw }
+#mwcmu .buggy .results { width: 50% }
+#mwcmu .buggy .record {
+  gap: 1.5cqw;
+  padding: 1.6cqw 0;
+  border-top: 1px solid #35164d40;
+  font-size: clamp(13px, 1.6cqw, 18px);
+}
+#mwcmu .record:last-child { border-bottom: 1px solid #35164d40 }
+#mwcmu .record strong { font: 400 clamp(23px, 3.4cqw, 39px)/1 var(--serif); margin-left: auto }
+#mwcmu .record span {
+  color: var(--r);
+  font-size: clamp(12px, 1.35cqw, 16px);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#mwcmu .record:hover { color: var(--r) }
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .buggy { animation: letter-rise .55s both }
+}
+@container (max-width: 800px) {
+  #mwcmu .buggy h1 { font-size: 8.1cqw }
+}
+@container (max-width: 670px) {
+  #mwcmu .buggy .intro { grid-template-columns: 1fr; gap: 14px; padding: 28px 5% }
+  #mwcmu .buggy h1 { font-size: 14cqw }
+  #mwcmu .buggy .film { aspect-ratio: 1.45; padding: 4cqw }
+  #mwcmu .filmline { gap: 12px }
+  #mwcmu .buggy h2 { font-size: 9cqw }
+  #mwcmu .buggy .finish { align-items: stretch; flex-direction: column; padding: 32px 5% 40px }
+  #mwcmu .buggy .results { width: 100% }
+  #mwcmu .buggy .record { padding: 16px 0 }
+}

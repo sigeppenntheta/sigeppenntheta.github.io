@@ -1,0 +1,81 @@
+/* Shared chapter footer, including pages using the legacy site layout. */
+#mw-rush {
+  --g: #f4c542;
+  --p: #35164d;
+  container-type: inline-size;
+  overflow: clip;
+  box-sizing: border-box;
+  padding: 0;
+  background: var(--p);
+  color: #faf8f3;
+  font: 500 14px/1.5 "DM Sans", Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+#mw-rush > div { margin: 0 5% }
+#mw-rush a { color: inherit; text-decoration: none }
+#mw-rush a:not(.button):hover { color: inherit !important; text-decoration: underline; text-underline-offset: 5px }
+#mw-rush .logo { font: bold clamp(31px,4.3cqw,50px)/1 Georgia; letter-spacing: -.08em; color: var(--g) }
+#mw-rush .ribbon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1cqw;
+  border-top: 1px solid #ffffff45;
+  padding: clamp(18px,2.1cqw,30px) 0;
+  font: italic clamp(13px, 3.1cqw, 48px) Georgia;
+}
+#mw-rush .ribbon b { font: normal 2.3cqw Georgia; color: var(--g) }
+#mw-rush .contact-row,
+#mw-rush .contact-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#mw-rush .contact-row { padding: clamp(20px, 2.6cqw, 32px) 0; gap: 3cqw }
+#mw-rush nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: space-around;
+  gap: 9px 3cqw;
+  font-size: clamp(12px, 1.45cqw, 16px);
+}
+#mw-rush nav span {
+  display: block;
+  color: var(--g);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+#mw-rush .button:focus-visible { outline-color: var(--g) }
+#mw-rush .contact-base {
+  border-top: 1px solid #ffffff40;
+  gap: 10px;
+  padding: 18px 0;
+  font-size: clamp(12px, 1.3cqw, 14px);
+}
+@container (max-width: 700px) {
+  #mw-rush .contact-row { flex-wrap: wrap; gap: 18px }
+  #mw-rush nav {
+    order: 3;
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 8px;
+    text-align: center;
+    font-size: clamp(12px, 3.2cqw, 14px);
+  }
+  #mw-rush nav a:last-child { grid-column: 1 / -1 }
+  #mw-rush .contact-base {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #mw-rush .address { grid-row: 1; grid-column: 1 / -1 }
+}
+@container (max-width: 450px) {
+  #mw-rush .ribbon { font-size: max(13px, 3.6cqw) }
+}

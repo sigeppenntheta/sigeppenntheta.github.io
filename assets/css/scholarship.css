@@ -1,0 +1,87 @@
+#mwcmu .aid-intro {
+  padding: 5cqw 5% 4cqw;
+  text-align: center;
+}
+
+#mwcmu .scholarship h1 {
+  font-size: 7.7cqw;
+  line-height: 1.03;
+  margin: 1.5cqw 0 2cqw;
+}
+
+#mwcmu .scholarship p {
+  font-size: clamp(15px, 1.65cqw, 18px);
+  line-height: 1.58;
+  font-weight: 400;
+}
+
+#mwcmu .aid-intro p { max-width: 54ch; margin: auto }
+
+#mwcmu .aid-gallery {
+  display: grid;
+  grid-template-columns: 28fr 44fr 28fr;
+  gap: 1cqw;
+  margin: 0 5%;
+}
+
+#mwcmu .aid-gallery img { height: 22cqw; min-width: 0 }
+#mwcmu .aid-gallery img:first-child { object-position: 54% 62% }
+
+#mwcmu .aid-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 4.5cqw 5% 3cqw;
+}
+
+#mwcmu .aid-paths section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4cqw;
+  background: #f0eae0;
+  border-top: 5px solid var(--r);
+}
+
+#mwcmu .aid-paths .giving {
+  background: var(--p);
+  color: var(--i);
+  border-color: var(--g);
+}
+
+#mwcmu .giving .tag { color: var(--g) }
+#mwcmu .aid-paths h2 { font-size: 4.95cqw; margin: 1.6cqw 0 }
+#mwcmu .aid-paths p { margin-bottom: 2.8cqw }
+#mwcmu .aid-paths .button {
+  margin-top: auto;
+  padding: 1em 1.4em;
+  font-size: clamp(13px, 1.45cqw, 16px);
+}
+#mwcmu .giving .button { color: var(--p); background: var(--g) }
+#mwcmu .aid-paths .button:focus-visible { outline-color: var(--r) }
+#mwcmu .giving .button:focus-visible { outline-color: var(--g) }
+
+#mwcmu .scholarship .notice {
+  margin: 0 6% 3.8cqw;
+  font-size: clamp(12px, 1.38cqw, 15px);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .aid-gallery img { animation: letter-rise .65s both }
+  #mwcmu .aid-gallery img:nth-child(2) { animation-delay: .1s }
+  #mwcmu .aid-gallery img:nth-child(3) { animation-delay: .2s }
+}
+
+@container (max-width: 680px) {
+  #mwcmu .aid-intro { padding: 32px 6% 24px }
+  #mwcmu .scholarship h1 { font-size: 11.8cqw; margin: 16px 0 }
+  #mwcmu .scholarship h1 em { display: block }
+  #mwcmu .aid-gallery { grid-template-columns: 1fr 1fr; gap: 2cqw }
+  #mwcmu .aid-gallery img { height: 31cqw }
+  #mwcmu .aid-gallery img:nth-child(2) { grid-area: 1 / 1 / 2 / -1; height: 47cqw }
+  #mwcmu .aid-paths { grid-template-columns: 1fr; margin: 7cqw 5% }
+  #mwcmu .aid-paths section { padding: 7cqw }
+  #mwcmu .aid-paths h2 { font-size: 9.2cqw; margin: 12px 0 }
+  #mwcmu .aid-paths p { margin-bottom: 22px }
+  #mwcmu .scholarship .notice { margin-bottom: 26px }
+}

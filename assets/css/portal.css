@@ -1,0 +1,55 @@
+#mwcmu .portal { padding: 0 5% 5cqw }
+#mwcmu .portal .intro { text-align: center; padding: 4.2cqw 0 3.6cqw }
+#mwcmu .portal h1 { font-size: 9.3cqw; line-height: 1.05; margin: 1.2cqw 0 0 }
+#mwcmu .portal section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#mwcmu .portal a {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 2.2cqw .5cqw;
+}
+#mwcmu .portal a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px }
+#mwcmu .portal a span { flex: 1; min-width: 0 }
+#mwcmu .portal b {
+  display: block;
+  font: 400 clamp(21px, 3cqw, 36px)/1.14 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.025em;
+}
+#mwcmu .portal small { font: 400 clamp(12px, 1.4cqw, 15px)/1.4 "DM Sans", Arial, sans-serif }
+#mwcmu .portal svg {
+  width: clamp(19px, 2.5cqw, 27px);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+#mwcmu .portal i { font: 400 clamp(19px, 2.4cqw, 26px) Arial }
+#mwcmu .portal .quick { background: var(--p); color: var(--i); padding: 2.7cqw 0 }
+#mwcmu .quick a { padding: 1.1cqw 3cqw }
+#mwcmu .quick a + a { border-left: 1px solid #ffffff50 }
+#mwcmu .quick b { font-size: clamp(23px, 3.65cqw, 41px) }
+#mwcmu .quick svg { width: clamp(24px, 3.4cqw, 38px) }
+#mwcmu .quick :is(svg, i), #mwcmu .quick a:hover b { color: var(--g) }
+#mwcmu .directory { column-gap: 5cqw; margin-top: 1.8cqw }
+#mwcmu .directory a { border-bottom: 1px solid #35164d35 }
+#mwcmu .directory :is(svg, i), #mwcmu .directory a:hover b { color: var(--r) }
+
+@container (max-width: 620px) {
+  #mwcmu .portal { padding-bottom: 32px }
+  #mwcmu .portal .intro { padding: 28px 0 24px }
+  #mwcmu .portal h1 { font-size: 12cqw; margin-top: 10px }
+  #mwcmu .portal section { grid-template-columns: 1fr }
+  #mwcmu .portal .quick { padding: 0 5cqw }
+  #mwcmu .portal a { padding: 17px 0; gap: 4cqw }
+  #mwcmu .quick a + a { border-left: 0; border-top: 1px solid #ffffff50 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .portal { animation: letter-rise .55s both }
+  #mwcmu .portal i { transition: transform .22s }
+  #mwcmu .portal a:hover i { transform: translate(2px, -2px) }
+}

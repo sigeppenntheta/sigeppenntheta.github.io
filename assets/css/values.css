@@ -1,0 +1,104 @@
+#mwcmu .values-page { margin: 0 5% }
+
+#mwcmu .values-page p {
+  font: 400 clamp(14px, 1.55cqw, 17px)/1.55 "DM Sans", Arial, sans-serif;
+}
+
+#mwcmu .values-intro,
+#mwcmu .mission { text-align: center }
+
+#mwcmu .values-intro { padding: 5cqw 0 }
+
+#mwcmu .values-intro h1 {
+  font-size: 9.3cqw;
+  line-height: 1;
+  margin: 1.5cqw 0 2cqw;
+}
+
+#mwcmu .values-intro p {
+  font-size: clamp(15px, 1.72cqw, 18px);
+  line-height: 1.6;
+  max-width: 53ch;
+  margin: auto;
+}
+
+#mwcmu .principle {
+  --accent: var(--g);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--p);
+  color: var(--i);
+}
+
+#mwcmu .diligence {
+  --accent: var(--r);
+  background: #f1eade;
+  color: var(--p);
+}
+
+#mwcmu .principle.diligence img { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 3 }
+#mwcmu .brotherly-love { background: var(--r) }
+
+#mwcmu .principle img {
+  aspect-ratio: 1;
+  min-height: 0;
+}
+
+#mwcmu .principle div {
+  align-self: center;
+  padding: 3cqw 5cqw;
+}
+
+#mwcmu .number {
+  color: var(--accent);
+  font: italic 3.1cqw Georgia, serif;
+}
+
+#mwcmu .principle h2 {
+  font-size: 5.9cqw;
+  letter-spacing: -.05em;
+  margin: 2.4cqw 0 1.8cqw;
+}
+
+#mwcmu .principle p::after {
+  content: "";
+  display: block;
+  width: 4cqw;
+  height: 2px;
+  margin-top: 2.8cqw;
+  background: var(--accent);
+}
+
+#mwcmu .mission { padding-top: 6cqw }
+#mwcmu .mission h2 { font-size: 7cqw; margin: 1.4cqw 0 0 }
+#mwcmu .mission p { max-width: 49ch; margin: 1em auto 4cqw }
+#mwcmu .mission img { height: auto }
+
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .principle { animation: letter-rise .65s both }
+  #mwcmu .diligence { animation-delay: .1s }
+  #mwcmu .brotherly-love { animation-delay: .2s }
+}
+
+@container (min-width: 741px) and (max-width: 1050px) {
+  #mwcmu .diligence div { padding: 2cqw 3cqw }
+  #mwcmu .diligence h2 { margin: 1cqw 0 }
+}
+
+@container (max-width: 740px) {
+  #mwcmu .principle { display: block }
+  #mwcmu .principle img { height: auto; aspect-ratio: 1.18; object-position: center 38% }
+  #mwcmu .principle div { padding: 6cqw 7cqw 8cqw }
+  #mwcmu .number { font-size: 6cqw }
+  #mwcmu .principle h2 { font-size: 11cqw; margin: 3cqw 0 4cqw }
+  #mwcmu .principle p { font-size: 16px }
+  #mwcmu .principle p::after { width: 10cqw; margin-top: 5cqw }
+  #mwcmu .mission { padding-top: 11cqw }
+  #mwcmu .mission h2 { font-size: 10cqw; margin-top: 12px }
+  #mwcmu .mission p { margin-bottom: 8cqw }
+}
+
+@container (max-width: 680px) {
+  #mwcmu .values-intro { padding: 32px 1cqw }
+  #mwcmu .values-intro h1 { font-size: 13cqw; margin: 14px 0 }
+}

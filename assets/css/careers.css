@@ -1,0 +1,174 @@
+#mwcmu .careers .career-intro {
+  text-align:center;
+  padding:5cqw 5%;
+}
+
+#mwcmu .careers .label {
+  color:var(--r);
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  font-size:clamp(11px,1.28cqw,14px);
+  font-weight:700;
+}
+
+#mwcmu .careers h1,
+#mwcmu .careers h2 {
+  font:400 9.3cqw/1 "Instrument Serif",Georgia,serif;
+  letter-spacing:-.045em;
+  color:inherit;
+  margin:1.5cqw 0 2cqw;
+}
+
+#mwcmu .careers p {
+  font:400 clamp(15px,1.65cqw,18px)/1.58 "DM Sans",Arial,sans-serif;
+  margin:0;
+  color:inherit;
+}
+
+#mwcmu .careers .career-intro p {
+  max-width:53ch;
+  margin:auto;
+}
+
+#mwcmu .careers article {
+  margin:0 5%;
+  display:grid;
+  grid-template-columns:38% 54%;
+  gap:8%;
+  align-items:center;
+  padding:4.7cqw 3%;
+  border-top:1px solid #35164d35;
+}
+
+#mwcmu .careers article:nth-of-type(even) {
+  grid-template-columns:54% 38%;
+}
+
+#mwcmu .careers article:nth-of-type(even) .portrait {
+  grid-column:2;
+  grid-row:1;
+}
+
+#mwcmu .careers .portrait {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1.04;
+  object-fit:cover;
+  border-radius:50% 50% 0 0 /45% 45% 0 0;
+  box-shadow:.75cqw .75cqw var(--g);
+}
+
+#mwcmu .careers h2 {
+  font-size:5.3cqw;
+  margin:1.1cqw 0 1.5cqw;
+  text-wrap:balance;
+}
+
+#mwcmu .careers .byline {
+  font-weight:700;
+  font-size:clamp(16px,1.9cqw,22px);
+}
+
+#mwcmu .careers .major {
+  font-size:clamp(13px,1.45cqw,16px);
+  margin:2px 0 1.8cqw;
+}
+
+@container (max-width:680px) {
+  #mwcmu .careers .career-intro {
+    padding:32px 6%;
+  }
+
+  #mwcmu .careers h1 {
+    font-size:13cqw;
+    margin:14px 0;
+  }
+
+  #mwcmu .careers article,
+  #mwcmu .careers article:nth-of-type(even) {
+    grid-template-columns:1fr;
+    gap:24px;
+    padding:32px 1%;
+    text-align:center;
+  }
+
+  #mwcmu .careers .portrait,
+  #mwcmu .careers article:nth-of-type(even) .portrait {
+    grid-column:1;
+    grid-row:1;
+    width:74%;
+    margin:auto;
+    box-shadow:6px 6px var(--g);
+  }
+
+  #mwcmu .careers h2 {
+    font-size:9.4cqw;
+    margin:8px 0 12px;
+  }
+
+  #mwcmu .careers article p {
+    text-align:left;
+  }
+
+  #mwcmu .careers .major {
+    margin-bottom:14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .careers article { animation: letter-rise .65s both }
+  #mwcmu .careers article:nth-of-type(even) { animation-delay: .1s }
+}
+
+#mwcmu .employers {
+  text-align: center;
+  margin: 0 5%;
+  padding: max(36px, 5cqw) 0;
+  border-top: 1px solid #35164d35;
+}
+
+#mwcmu .employers h2 { line-height: 1.08 }
+#mwcmu .employers p { max-width: 53ch; margin: auto }
+
+#mwcmu .collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  --columns: 6;
+  --gap: 3.8cqw;
+  gap: 3.2cqw var(--gap);
+  align-items: center;
+  list-style: none;
+  margin: 5cqw 0 0;
+  padding: 0;
+  mix-blend-mode: multiply;
+}
+
+#mwcmu .collage li {
+  width: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+}
+
+#mwcmu .collage img {
+  width: 100%;
+  height: clamp(36px, 3.8cqw, 60px);
+  object-fit: contain;
+  margin: auto;
+}
+
+#mwcmu .collage .ink { filter: brightness(0.16) }
+#mwcmu .collage .compact { width: 76% }
+#mwcmu .collage .symbol { height: clamp(50px, 5.6cqw, 86px) }
+
+@container (max-width: 900px) {
+  #mwcmu .collage { --columns: 4; --gap: 5cqw; gap: var(--gap) }
+}
+
+@container (max-width: 600px) {
+  #mwcmu .employers h2 { font-size: 9.4cqw; margin: 12px 0 }
+  #mwcmu .collage { --columns: 3; margin: 9cqw 0 0; --gap: 6cqw; gap: var(--gap) }
+}
+
+@container (max-width: 360px) {
+  #mwcmu .collage { --columns: 2; --gap: 8cqw; gap: var(--gap) }
+}

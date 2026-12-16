@@ -1,0 +1,34 @@
+#mwcmu .rush {padding:0 5%}
+#mwcmu .welcome {display:grid;grid-template-columns:35fr 55fr;gap:4cqw;align-items:center;padding:5cqw 1cqw 6cqw 0}
+#mwcmu .welcome h1 {font-size:10cqw;margin:1.65cqw 0 2cqw;line-height:.9}
+#mwcmu .welcome img {height:auto;box-shadow:1cqw 1cqw var(--g)}
+#mwcmu .rush p {font:400 clamp(16px,1.45cqw,20px)/1.55 "DM Sans",Arial,sans-serif;text-wrap:pretty}
+#mwcmu .welcome p {max-width:35ch;margin-bottom:2cqw}
+#mwcmu .questions {display:grid;grid-template-columns:35fr 55fr;gap:4cqw;border-top:1px solid #35164d45;padding:4.2cqw 0 6cqw}
+#mwcmu .questions h2 {font-size:5.45cqw;margin-top:1cqw}
+#mwcmu .questions em {font-weight:400}
+#mwcmu .answers details {margin:0;padding:0;border-top:0;border-bottom:1px solid #35164d45}
+#mwcmu .answers summary {list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1.6cqw 0;font:400 clamp(24px,2.8cqw,42px)/1.15 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+#mwcmu .answers details:first-child summary {padding-top:0}
+#mwcmu .answers summary::-webkit-details-marker {display:none}
+#mwcmu .answers summary::after {content:'+';color:var(--r);font:400 25px "DM Sans",Arial}
+#mwcmu .answers details[open] summary::after {content:'−'}
+#mwcmu .answers p {max-width:54ch;padding:0 1cqw 2cqw 0}
+#mwcmu .answers a {color:var(--r);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){#mwcmu .welcome{animation:letter-rise .6s both}}
+@container(max-width:760px){
+ #mwcmu .welcome,#mwcmu .questions {grid-template-columns:1fr;gap:32px;padding:35px 0}
+ #mwcmu .welcome {text-align:center}
+ #mwcmu .welcome h1 {font-size:15.3cqw;line-height:1;margin:10px 0 14px}
+ #mwcmu .welcome br {display:none}
+
+ #mwcmu .welcome p {margin:0 auto 20px}
+ #mwcmu .welcome img {width:calc(100% - 6px);box-shadow:6px 6px var(--g)}
+ #mwcmu .questions h2 {font-size:clamp(44px,10cqw,65px);margin:6px 0 0}
+ #mwcmu .answers summary {padding:18px 0}
+ #mwcmu .answers p {padding-bottom:20px}
+}
+
+#mwcmu .calendar p {max-width:32ch;margin:1em 0}
+#mwcmu .calendar a {color:var(--r);text-decoration:underline;text-underline-offset:3px}
+#mwcmu .calendar img {height:auto;cursor:zoom-in}

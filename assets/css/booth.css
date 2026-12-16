@@ -1,0 +1,57 @@
+#mwcmu .booth .intro{text-align:center;padding:5cqw 5% 4cqw}
+#mwcmu .booth .label{color:var(--r);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(11px,1.25cqw,14px);font-weight:700}
+#mwcmu .booth h1,#mwcmu .booth h2,#mwcmu .booth .title{font:400 9.3cqw/1.03 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:inherit;margin:1.5cqw 0 2cqw}
+#mwcmu .booth p{font:400 clamp(15px,1.65cqw,18px)/1.55 "DM Sans",Arial,sans-serif;margin:0;color:inherit}
+#mwcmu .booth .intro p{max-width:55ch;margin:auto}
+#mwcmu .booth .feature{margin:0 5%;display:grid;grid-template-columns:56% 44%;background:var(--p);color:var(--i)}
+#mwcmu .booth .feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;align-self:center}
+#mwcmu .booth .story{align-self:center;padding:3cqw}
+#mwcmu .booth .story h2{font-size:6.4cqw;margin:2cqw 0;text-wrap:balance}
+#mwcmu .booth .story .label{color:var(--g)}
+#mwcmu .booth .media{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:3cqw}
+#mwcmu .booth .media .button{background:var(--g);color:var(--p);font-size:clamp(12px,1.4cqw,16px)}
+#mwcmu .booth .archive{padding:5cqw 5% 6cqw}
+#mwcmu .booth .browse{display:flex;justify-content:space-between;gap:2cqw;align-items:center;margin-bottom:2.4cqw}
+#mwcmu .booth .browse h2{font-size:max(35px,5.2cqw);margin:0}
+#mwcmu .booth .filters:not([hidden]){display:flex;gap:4px}
+#mwcmu .booth button{border:none;background:none;color:inherit;font:600 14px "DM Sans",Arial;padding:0}
+#mwcmu .booth .filters button{padding:12px 15px;border-radius:30px}
+#mwcmu .booth .filters [aria-pressed=true]{background:var(--p);color:var(--i)}
+#mwcmu .booth .filters button:hover{text-decoration:underline;text-underline-offset:4px}
+#mwcmu .booth .entry{border-top:1px solid #35164d38}
+#mwcmu .booth .item{display:grid;grid-template-columns:8% 1fr auto;gap:2cqw;align-items:center;padding:1.6cqw 0;text-align:left;width:100%;min-height:72px}
+#mwcmu .booth .title{font-size:clamp(24px,3.3cqw,42px);margin:0;display:block}
+#mwcmu .booth .credits{font:400 max(13px,1.38cqw)/1.5 "DM Sans",Arial;display:block;margin-top:6px}
+#mwcmu .booth .walkthrough{display:inline-block;padding:6px 0;color:var(--r);font:600 clamp(13px,1.3cqw,16px)/1.4 "DM Sans",Arial;text-decoration:underline;text-underline-offset:4px}
+#mwcmu .booth .walkthrough:hover{color:var(--p)}
+#mwcmu .booth .walkthrough:has(+ .walkthrough){margin-right:1em}
+#mwcmu .booth .year{font:italic max(19px,2.55cqw) "Instrument Serif",Georgia;color:var(--r)}
+#mwcmu .booth .thumb{width:10cqw;height:6.6cqw;object-fit:cover}
+#mwcmu .booth .action{display:flex;align-items:center;gap:2cqw;font:400 24px Georgia;color:var(--r)}
+#mwcmu .booth summary.item:hover .title{color:var(--r)}
+#mwcmu .booth .full{display:block;max-height:85vh;max-width:100%;width:auto;height:auto;margin:0 auto 3cqw}
+@container(max-width:680px){
+#mwcmu .booth .filters:not([hidden]){width:100%;max-width:360px}
+#mwcmu .booth .filters button{flex:1;padding:12px 4px}
+#mwcmu .booth .intro{padding:32px 6% 24px}
+#mwcmu .booth h1{font-size:13cqw;margin:14px 0}
+#mwcmu .booth .feature{display:block}
+#mwcmu .booth .story{padding:6cqw}
+#mwcmu .booth .story h2{font-size:12cqw;margin:10px 0}
+#mwcmu .booth .media{margin-top:18px;font-size:13px}
+#mwcmu .booth .archive{padding-block:32px}
+#mwcmu .booth .browse{align-items:start;flex-direction:column;margin-bottom:14px;gap:16px}
+#mwcmu .booth .item{grid-template-columns:45px 1fr auto;gap:8px;padding:16px 0}
+#mwcmu .booth .thumb{width:13cqw;height:13cqw}
+#mwcmu .booth .full{max-height:85vh}
+}
+#mwcmu .booth details{margin:0;padding:0}
+#mwcmu .booth summary::-webkit-details-marker{display:none}
+#mwcmu .booth button{cursor:pointer}
+#mwcmu .booth .action span::after{content:"+"}
+#mwcmu .booth [open] .action span::after{content:"−"}
+#mwcmu .booth .media a:not(.button){text-decoration:underline;text-underline-offset:4px}
+#mwcmu .booth .feature a:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+#mwcmu .booth .feature,#mwcmu .booth [open] .full{animation:letter-rise .55s both}
+}

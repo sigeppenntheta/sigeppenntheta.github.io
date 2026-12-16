@@ -1,0 +1,42 @@
+#mwcmu .schedule {
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: clamp(42px,6cqw,90px);
+}
+#mwcmu .schedule .intro { text-align:center; padding:clamp(28px,3.5cqw,54px) 0 3cqw }
+#mwcmu .schedule .tag:hover { text-decoration:underline; text-underline-offset:4px }
+#mwcmu .schedule h1 { font-size:clamp(44px,8.5cqw,124px); line-height:1.04; margin:1cqw 0 0 }
+#mwcmu .schedule-panel { font-size:clamp(15px,1.45cqw,19px) }
+#mwcmu .schedule table { border-collapse:collapse; table-layout:fixed; width:100%; text-align:left }
+#mwcmu .schedule thead, #mwcmu .calendar-bar { background:var(--p); color:var(--i) }
+#mwcmu .schedule thead th, #mwcmu .calendar-bar span {
+  font-size:clamp(11px,1.05cqw,14px); letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+}
+#mwcmu .schedule th, #mwcmu .schedule td { padding:clamp(14px,1.5cqw,22px) 3%; overflow-wrap:anywhere }
+#mwcmu .schedule thead th:first-child { width:29%; color:var(--g) }
+#mwcmu .schedule tbody tr { border-bottom:1px solid #35164d35 }
+#mwcmu .schedule tbody th { font:400 clamp(23px,2.8cqw,38px)/1.1 "Instrument Serif",Georgia,serif; letter-spacing:-.025em }
+#mwcmu .schedule td { white-space:pre-line }
+#mwcmu #weekend:not([hidden]) { display:flex; flex-wrap:wrap; gap:10px 4cqw; padding:20px 3%; border-bottom:1px solid #35164d35 }
+#mwcmu #weekend p { font-weight:600; color:var(--r) }
+#mwcmu .menu-status { margin-top:20px; text-align:center; font-size:14px }
+#mwcmu #retry { background:none; border:0; color:var(--r); text-decoration:underline; font:inherit; cursor:pointer }
+#mwcmu .calendar-bar { display:flex; align-items:center; justify-content:space-between; padding:16px 3%; gap:12px }
+#mwcmu .calendar-bar span { color:var(--g) }
+#mwcmu .calendar-bar a { font-size:clamp(13px,1.2cqw,16px); font-weight:600 }
+#mwcmu .calendar-bar a:hover { text-decoration:underline; text-underline-offset:4px }
+#mwcmu .schedule iframe { display:block; width:100%; height:clamp(600px,74vh,860px); border:0 }
+@container (max-width:680px) {
+  #mwcmu .schedule .intro { padding:28px 0 }
+  #mwcmu .schedule h1 { font-size:11.5cqw; margin-top:10px }
+  #mwcmu .schedule th, #mwcmu .schedule td { padding:16px 1.5% }
+  #mwcmu .schedule thead th:first-child { width:34% }
+  #mwcmu .schedule tbody th { font-size:5.7cqw }
+  #mwcmu .calendar-bar span { letter-spacing:.06em }
+  #mwcmu .schedule iframe { height:65vh; min-height:460px }
+  #mwcmu #weekend:not([hidden]) { flex-direction:column }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #mwcmu .schedule .intro, #mwcmu .schedule-panel { animation:letter-rise .55s both }
+}

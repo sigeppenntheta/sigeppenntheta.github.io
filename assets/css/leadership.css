@@ -1,0 +1,75 @@
+#mwcmu .board-intro {
+  padding: 5cqw 5%;
+  text-align: center;
+}
+
+#mwcmu .board-intro h1 {
+  font-size: 9.3cqw;
+  line-height: 1;
+  margin: 1.5cqw 0 2cqw;
+}
+
+#mwcmu .board-intro p {
+  margin: 0 auto;
+  font-size: clamp(14px, 1.65cqw, 18px);
+  line-height: 1.55;
+  max-width: 55ch;
+}
+
+#mwcmu .officers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5cqw 6cqw;
+  padding: 0 6% 7cqw;
+}
+
+#mwcmu .officer { text-align: center; scroll-margin-top: 24px }
+#mwcmu .officer:target h2 { color: var(--r) }
+
+#mwcmu .portrait {
+  width: 74%;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  margin: 0 auto 3cqw;
+  border-radius: 50% 50% 0 0 / 44% 44% 0 0;
+  box-shadow: .7cqw .7cqw var(--g);
+}
+
+#mwcmu .portrait img { object-position: 50% 30% }
+
+#mwcmu .officer h2 {
+  font-size: 4.65cqw;
+  margin: 0 0 1cqw;
+}
+
+#mwcmu .officer .tag {
+  letter-spacing: .09em;
+  font-size: clamp(11px, 1.35cqw, 14px);
+}
+
+#mwcmu .officer p {
+  border-top: 1px solid #35164d35;
+  margin: 1.7cqw 0 0;
+  padding-top: 1.65cqw;
+  text-align: left;
+  font-size: clamp(15px, 1.62cqw, 17px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .officer:not(:target) { animation: letter-rise .65s both }
+  #mwcmu .officer:nth-child(even) { animation-delay: .1s }
+}
+
+@container (max-width: 680px) {
+  #mwcmu .officers { grid-template-columns: 1fr; gap: 42px; padding-bottom: 45px }
+  #mwcmu .portrait { width: 68%; margin-bottom: 24px; box-shadow: 5px 5px var(--g) }
+  #mwcmu .officer h2 { font-size: 9cqw; margin-bottom: 9px }
+  #mwcmu .officer p { padding-top: 15px; margin-top: 15px }
+}
+
+@container (max-width: 620px) {
+  #mwcmu .board-intro { padding: 32px 6% }
+  #mwcmu .board-intro h1 { font-size: 12cqw; margin: 14px 0 }
+}

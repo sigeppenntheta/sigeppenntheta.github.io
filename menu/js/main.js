@@ -1,152 +1,67 @@
-const apiEndpoint = 'https://script.google.com/macros/s/AKfycbxbZQAJ1jFvglj41Gn2r8I-CpENnJ3d3mf9RqxNFalf_I293gWHU9KpofWpY2xeyXGivQ/exec'
+const apiEndpoint = 'https://script.google.com/macros/s/AKfycbxbZQAJ1jFvglj41Gn2r8I-CpENnJ3d3mf9RqxNFalf_I293gWHU9KpofWpY2xeyXGivQ/exec';
 
-// Sets a cookie with name and value for optionally given duration of minutes
-function setCookie(name,value,minutes) {
-    var expires = "";
-    if (value && value.toLowerCase() === "banh mi") {
-        value += "d"
+const meals = document.querySelector('#meals');
+const weekend = document.querySelector('#weekend');
+const updated = document.querySelector('#last-updated');
+const retry = document.querySelector('#retry');
+const dates = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long', timeZone: 'America/New_York'
+});
+
+function renderMenu(rows) {
+  if (!Array.isArray(rows) || rows.length < 5) throw new Error('Incomplete menu');
+  const body = document.createDocumentFragment();
+  const notes = document.createDocumentFragment();
+  // The sheet uses Friday's dinner cell for its last edit time.
+  const stamp = String(rows[4].Dinner || '').trim();
+  const date = new Date(stamp);
+  for (const [index, row] of rows.slice(0, 5).entries()) {
+    const tr = document.createElement('tr');
+    const day = document.createElement('th');
+    day.scope = 'row';
+    day.textContent = row.Day;
+    tr.append(day);
+    for (const meal of ['Lunch', 'Dinner']) {
+      const cell = document.createElement('td');
+      let text = String(row[meal] || '').trim();
+      if (index === 4 && meal === 'Dinner') text = '';
+      // Weekend notices are sometimes placed in otherwise blank meal cells.
+      if (/^(Saturday|Sunday)\s*:/i.test(text)) {
+        const note = document.createElement('p');
+        note.textContent = text;
+        notes.append(note);
+        text = '';
+      }
+      cell.textContent = text || '—';
+      tr.append(cell);
     }
-    if (minutes) {
-        var date = new Date();
-        date.setTime(date.getTime() + (minutes*60*1000));
-        expires = "; expires=" + date.toUTCString();
-    }
-    document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+    body.append(tr);
+  }
+  meals.replaceChildren(body);
+  weekend.replaceChildren(notes);
+  weekend.hidden = !weekend.childElementCount;
+  updated.textContent = Number.isNaN(date.getTime()) ? '' : 'Updated ' + dates.format(date);
 }
 
-// Fetch value of cookie given name
-function getCookie(name) {
-    var nameEQ = name + "=";
-    var ca = document.cookie.split(';');
-    for(var i=0;i < ca.length;i++) {
-        var c = ca[i];
-        while (c.charAt(0)==' ') c = c.substring(1,c.length);
-        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
-    }
-    return null;
-}
-
-// Remove cookie given name
-function eraseCookie(name) {
-    document.cookie = name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-}
-
-// Clear all cookies
-const deleteAllCookies = () => {
-  const cookies = document.cookie.split(";");
-  for (const cookie of cookies) {
-    const eqPos = cookie.indexOf("=");
-    const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
-    document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT";
+async function refreshMenu() {
+  retry.hidden = true;
+  if (!meals.rows.length) updated.textContent = 'Loading menu…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(apiEndpoint, { signal: controller.signal });
+    if (!response.ok) throw new Error('Menu unavailable');
+    renderMenu(await response.json());
+  } catch {
+    updated.textContent = meals.rows.length
+      ? 'Couldn’t refresh. Showing the last menu loaded.'
+      : 'The menu couldn’t load.';
+    retry.hidden = false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-// Save values as cookies for 1 minute
-function setDataCookies(data) {
-
-    setCookie("monday-lunch", data[0]["Lunch"], 1);
-    setCookie("monday-dinner", data[0]["Dinner"], 1);
-
-    setCookie("tuesday-lunch", data[1]["Lunch"], 1);
-    setCookie("tuesday-dinner", data[1]["Dinner"], 1);
-
-    setCookie("wednesday-lunch", data[2]["Lunch"], 1);
-    setCookie("wednesday-dinner", data[2]["Dinner"], 1);
-
-    setCookie("thursday-lunch", data[3]["Lunch"], 1);
-    setCookie("thursday-dinner", data[3]["Dinner"], 1);
-
-    setCookie("friday-lunch", data[4]["Lunch"], 1);
-
-    setCookie("last-updated", data[4]["Dinner"], 1);
-
-    // console.log('saving cookies');
-}
-
-// Fetch appropriate data and set it to HTML elements
-// Fetch appropriate data and set it to HTML elements
-function successFunc(data) {
-
-    // Function to check for "Banh Mi" and replace with "Banh Mid"
-    function replaceBanhMi(entry) {
-        if (entry && entry.toLowerCase() === "banh mi") {
-            return "Banh Mid";
-        }
-        return entry;
-    }
-
-    // Process and set values to HTML elements
-    document.getElementById("monday-lunch").innerHTML = replaceBanhMi(data[0]["Lunch"]);
-    document.getElementById("monday-dinner").innerHTML = replaceBanhMi(data[0]["Dinner"]);
-
-    document.getElementById("tuesday-lunch").innerHTML = replaceBanhMi(data[1]["Lunch"]);
-    document.getElementById("tuesday-dinner").innerHTML = replaceBanhMi(data[1]["Dinner"]);
-
-    document.getElementById("wednesday-lunch").innerHTML = replaceBanhMi(data[2]["Lunch"]);
-    document.getElementById("wednesday-dinner").innerHTML = replaceBanhMi(data[2]["Dinner"]);
-
-    document.getElementById("thursday-lunch").innerHTML = replaceBanhMi(data[3]["Lunch"]);
-    document.getElementById("thursday-dinner").innerHTML = replaceBanhMi(data[3]["Dinner"]);
-
-    document.getElementById("friday-lunch").innerHTML = replaceBanhMi(data[4]["Lunch"]);
-
-    document.getElementById("last-updated").innerHTML = "Last Updated: " + replaceBanhMi(data[4]["Dinner"]);
-
-    setDataCookies(data);
-}
-
-
-// Load values into HTML from cookies
-function loadDataCookies() {
-
-    // console.log('loading cookies');
-
-    document.getElementById("monday-lunch").innerHTML = getCookie("monday-lunch");
-    document.getElementById("monday-dinner").innerHTML = getCookie("monday-dinner");
-
-    document.getElementById("tuesday-lunch").innerHTML = getCookie("tuesday-lunch");
-    document.getElementById("tuesday-dinner").innerHTML = getCookie("tuesday-dinner");
-
-    document.getElementById("wednesday-lunch").innerHTML = getCookie("wednesday-lunch");
-    document.getElementById("wednesday-dinner").innerHTML = getCookie("wednesday-dinner");
-
-    document.getElementById("thursday-lunch").innerHTML = getCookie("thursday-lunch");
-    document.getElementById("thursday-dinner").innerHTML = getCookie("thursday-dinner");
-
-    document.getElementById("friday-lunch").innerHTML = getCookie("friday-lunch");
-
-    document.getElementById("last-updated").innerHTML = "Last Updated: " + getCookie("last-updated");
-}
-
-// Read whole spreadsheet
-// This sheet is linked to https://docs.google.com/spreadsheets/d/1pGGsYz5Y6Hn18nqH6HfYSzWz1FjoNVrHBsMFVNDRlpI/edit#gid=0
-// which is accessible to the sigep dev gmail account (message Eran for details)
-function fetchFunc() {
-    fetch(apiEndpoint)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            successFunc(data);
-        })
-        .catch(error => {
-            console.error('Fetch error:', error);
-        });
-}
-
-// Code ran on load
-// If there are cookies, load value from cookies
-// Otherwise, query sheet for values
-function initialRun() {
-
-    if (getCookie("monday-lunch") == null) {
-        fetchFunc()
-    }
-    else {
-        loadDataCookies()
-    }
-
-}
+retry.addEventListener('click', refreshMenu);
+refreshMenu();
+setInterval(refreshMenu, 300000);

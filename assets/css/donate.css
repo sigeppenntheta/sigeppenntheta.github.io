@@ -1,0 +1,67 @@
+#mwcmu .donate-intro {
+  padding: 5cqw 5% 4cqw;
+  text-align: center;
+}
+#mwcmu .donate-intro h1 {
+  font-size: 7.7cqw;
+  line-height: 1.03;
+  margin: 1.5cqw 0 2cqw;
+}
+#mwcmu .donate p {
+  font-size: clamp(15px, 1.65cqw, 18px);
+  font-weight: 400;
+  line-height: 1.58;
+}
+#mwcmu .donate-intro p { max-width: 54ch; margin: auto }
+#mwcmu .performance {
+  margin: 0 5%;
+  border-bottom: 6px solid var(--g);
+  width: 90%;
+  height: auto;
+}
+#mwcmu .campaign {
+  margin: 0 5%;
+  background: var(--p);
+  color: var(--i);
+  padding: 4.5cqw 5cqw;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 5cqw;
+  align-items: center;
+}
+#mwcmu .campaign .tag { color: var(--g) }
+#mwcmu .campaign h2 { font-size: 5.4cqw; line-height: 1.05; margin: 1.2cqw 0 0 }
+#mwcmu .campaign .button {
+  color: var(--p);
+  background: var(--g);
+  margin-top: 2cqw;
+  font-size: max(14px, 1.5cqw);
+}
+#mwcmu .campaign .button:focus-visible { outline-color: var(--g) }
+#mwcmu .donate-more {
+  padding: 3cqw 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font-size: max(14px, 1.55cqw);
+}
+#mwcmu .donate-more a {
+  color: var(--r);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .performance { animation: letter-rise .65s both }
+  #mwcmu .campaign { animation: letter-rise .65s .1s both }
+}
+@container (max-width: 680px) {
+  #mwcmu .donate-intro { padding: 32px 6% 24px }
+  #mwcmu .donate-intro h1 { font-size: 12cqw; margin: 14px 0 }
+  #mwcmu .donate-intro h1 em { display: block }
+  #mwcmu .campaign { display: block; padding: 7cqw }
+  #mwcmu .campaign h2 { font-size: 9cqw; margin: 12px 0 16px }
+  #mwcmu .campaign .button { margin-top: 22px }
+  #mwcmu .donate-more { flex-direction: column; padding: 24px 5%; text-align: center }
+}
