@@ -53,3 +53,47 @@
   #mwcmu .portal i { transition: transform .22s }
   #mwcmu .portal a:hover i { transform: translate(2px, -2px) }
 }
+
+#mwcmu .portal-login {
+  background: var(--p);
+  color: var(--i);
+  text-align: center;
+  padding: clamp(28px, 4cqw, 60px) 5%;
+  font-size: clamp(16px, 1.7cqw, 21px);
+}
+#mwcmu .portal-login div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 550px;
+  margin: 22px auto 15px;
+}
+#mwcmu .portal-login input {
+  flex: 1 1 245px;
+  min-width: 0;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 21px;
+  font: 16px "DM Sans", Arial, sans-serif;
+}
+#mwcmu .portal-login button {
+  background: var(--g);
+  color: var(--p);
+  border: none;
+  cursor: pointer;
+}
+#mwcmu .portal-login :disabled { opacity: .72; cursor: not-allowed; transform: none }
+#mwcmu .portal-login p { font-size: 14px }
+@container (max-width: 560px) {
+  #mwcmu .portal-login button { width: 100% }
+}
+#mwcmu .portal [hidden] { display: none !important }
+#mwcmu #portal-reset {
+  color: white;
+  background: transparent;
+  margin-top: 12px;
+  padding: 8px;
+  text-decoration: underline;
+}
+#mwcmu #portal-logout { display: flex; margin: 30px auto 0; cursor: pointer; border: none }

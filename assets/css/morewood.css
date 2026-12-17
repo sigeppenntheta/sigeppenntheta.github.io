@@ -209,3 +209,62 @@ html:not(.home){scroll-behavior:smooth}
   text-decoration: underline;
   text-underline-offset: 6px;
 }
+
+#mwcmu .house-address { display: none }
+#mwcmu main .house-ribbon {
+  position: relative;
+  z-index: 2;
+  padding-inline: 5%;
+  background: var(--p);
+  color: var(--i);
+  border: 0;
+}
+
+/* Keep the hero in view briefly while the house photo expands. */
+@media (prefers-reduced-motion: no-preference) {
+  #mwcmu .house-scroll.enabled + .house-ribbon { margin-top: -6cqw }
+  #mwcmu .house-scroll.enabled::after { content: ""; display: block; height: min(38svh, 360px) }
+  #mwcmu .house-scroll.enabled .hero {
+    position: sticky;
+    top: min(0px, (100svh - 60cqw) / 2);
+  }
+  #mwcmu .house-scroll.enabled .hero > :first-child {
+    opacity: clamp(0, 1 - var(--progress) * 2.2, 1);
+    transform: translateX(calc(-8cqw * var(--progress)));
+  }
+  #mwcmu .house-scroll.enabled :is(.arch, .house-address) {
+    left: calc(-51.5cqw * var(--progress));
+    width: calc(100% + 57.5cqw * var(--progress));
+    border-radius: calc(50% * (1 - var(--progress))) calc(50% * (1 - var(--progress))) 0 0 /
+                   calc(44% * (1 - var(--progress))) calc(44% * (1 - var(--progress))) 0 0;
+  }
+  #mwcmu .house-scroll.enabled .house-address {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: var(--i);
+    background: linear-gradient(transparent, rgb(28 10 46 / 65%) 50%, transparent);
+    font: 400 10cqw/1 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.04em;
+    opacity: clamp(0, (var(--progress) - .58) * 3, 1);
+  }
+  #mwcmu .house-address span {
+    transform: translateY(calc(8cqw * (1 - var(--progress))));
+  }
+  @container (max-width:620px) {
+    #mwcmu .house-scroll.enabled + .house-ribbon { margin-top: 0 }
+    #mwcmu .house-scroll.enabled::after { display: none }
+    #mwcmu .house-scroll.enabled .hero { position: relative; top: auto }
+    #mwcmu .house-scroll.enabled .hero > :first-child { transform: none; opacity: 1 }
+    #mwcmu .house-scroll.enabled :is(.arch, .house-address) {
+      left: calc(-6cqw * var(--progress));
+      width: calc(100% + 12cqw * var(--progress));
+      height: calc(100% + 18cqw * var(--progress));
+      top: calc(-4cqw * var(--progress));
+    }
+  }
+}

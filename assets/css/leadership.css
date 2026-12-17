@@ -37,6 +37,14 @@
 
 #mwcmu .portrait img { object-position: 50% 30% }
 
+#mwcmu .portrait-pending {
+  display: grid;
+  place-items: center;
+  background: #efeae0;
+  color: var(--p);
+  font: italic 400 clamp(22px, 2.8cqw, 40px)/1.2 "Instrument Serif", Georgia, serif;
+}
+
 #mwcmu .officer h2 {
   font-size: 4.65cqw;
   margin: 0 0 1cqw;

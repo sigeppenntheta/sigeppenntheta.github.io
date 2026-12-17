@@ -40,3 +40,44 @@ function playEntrance() {
   reduced.addEventListener('change', finish);
 }
 playEntrance();
+
+// Follow native scroll position so reversing direction never queues animations.
+const scene = hero.parentElement;
+const frame = hero.querySelector('.frame');
+const intro = hero.firstElementChild;
+let pendingFrame;
+
+function updateHouse() {
+  pendingFrame = null;
+  const bounds = scene.getBoundingClientRect();
+  const travel = bounds.height - hero.getBoundingClientRect().height;
+  const progress = travel > 1
+    ? (parseFloat(getComputedStyle(hero).top) - bounds.top) / travel
+    : scrollY / Math.max(1, scrollY + frame.getBoundingClientRect().top);
+  const amount = Math.min(1, Math.max(0, progress));
+  hero.style.setProperty('--progress', amount);
+  intro.inert = travel > 1 && amount >= 0.45;
+}
+
+function scheduleHouse() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(updateHouse);
+}
+
+function configureHouse() {
+  scene.classList.toggle('enabled', !reduced.matches);
+  if (reduced.matches) {
+    cancelAnimationFrame(pendingFrame);
+    pendingFrame = null;
+    intro.inert = false;
+    hero.style.removeProperty('--progress');
+    removeEventListener('scroll', scheduleHouse);
+    removeEventListener('resize', scheduleHouse);
+    return;
+  }
+  updateHouse();
+  addEventListener('scroll', scheduleHouse, { passive: true });
+  addEventListener('resize', scheduleHouse);
+}
+
+configureHouse();
+reduced.addEventListener('change', configureHouse);

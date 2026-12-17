@@ -1,4 +1,4 @@
-#mwcmu .values-page { margin: 0 5% }
+#mwcmu .values-page { margin: 0 5%; padding-bottom: clamp(24px, 5cqw, 80px) }
 
 #mwcmu .values-page p {
   font: 400 clamp(14px, 1.55cqw, 17px)/1.55 "DM Sans", Arial, sans-serif;
