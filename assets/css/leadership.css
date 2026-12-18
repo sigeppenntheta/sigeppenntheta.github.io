@@ -35,7 +35,24 @@
   box-shadow: .7cqw .7cqw var(--g);
 }
 
-#mwcmu .portrait img { object-position: 50% 30% }
+/* Align eye midpoints at 50% across and 43% down the arch.
+   Sizes are relative to the frame so the crop scales on mobile. */
+#mwcmu .portrait:has(img) { position: relative }
+#mwcmu .portrait img {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: auto;
+  height: var(--photo-height, 100%);
+  max-width: none;
+  transform: translate(var(--eye-x, -50%), var(--eye-y, -43%));
+}
+
+#arjun-rajagopala { --photo-height: 152%; --eye-x: -49%; --eye-y: -28.75% }
+#tharun-sunthar { --photo-height: 120%; --eye-x: -48.75%; --eye-y: -36.25% }
+#sam-dachman { --photo-height: 102%; --eye-x: -49%; --eye-y: -43.5% }
+#kevin-tang { --photo-height: 119%; --eye-x: -48.25%; --eye-y: -43.5% }
+#raj-methi { --photo-height: 153%; --eye-x: -47%; --eye-y: -32.7% }
 
 #mwcmu .portrait-pending {
   display: grid;
